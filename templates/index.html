@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <title>Letter Diary</title>
+</head>
+<body>
+  <h1>Letter Diary</h1>
+  <form method="post">
+    <input name="title" placeholder="Letter Title" required>
+    <br>
+    <textarea name="description" placeholder="Letter Description" required></textarea>
+    <br>
+    <button type="submit">Add Letter</button>
+  </form>
+  <h2>Letters Sent</h2>
+  <ul>
+    {% for letter in letters %}
+      <li>
+        No-{{ '%02d'|format(letter.letter_no) }} :
+        <b>{{ letter.title }}</b> <br>
+        {{ letter.description }} <br>
+        Date: {{ letter.sent_date.strftime('%Y-%m-%d %H:%M') }}
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
